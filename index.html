@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Essential English Words 1 - Full Mobile Version</title>
+    <style>
+        /* ASOSIY STIL */
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            background: #0f172a; 
+            color: white; 
+            display: flex; 
+            height: 100vh; 
+            overflow: hidden; 
+        }
+
+        /* SIDEBAR / UNIT NAVIGATION */
+        .sidebar { 
+            width: 280px; 
+            background: #1e293b; 
+            border-right: 1px solid #334155; 
+            display: flex; 
+            flex-direction: column; 
+            padding: 20px; 
+            z-index: 10;
+        }
+
+        .sidebar h2 { 
+            font-size: 14px; 
+            color: #38bdf8; 
+            margin-bottom: 20px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            border-bottom: 1px solid #334155; 
+            padding-bottom: 10px; 
+        }
+
+        #unit-list { 
+            flex: 1; 
+            overflow-y: auto; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+        }
+
+        .unit-row { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            padding: 12px; 
+            border-radius: 12px; 
+            background: rgba(15, 23, 42, 0.4); 
+            cursor: pointer; 
+            font-size: 14px; 
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .unit-row:active { transform: scale(0.98); }
+        .unit-row.active { 
+            background: #38bdf8; 
+            color: #0f172a; 
+            font-weight: bold; 
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        /* MAIN APP AREA */
+        .main-app { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+            position: relative;
+        }
+
+        /* TOP STATS */
+        .stats-panel { 
+            display: flex; 
+            gap: 12px; 
+            margin-bottom: 20px; 
+            width: 100%; 
+            max-width: 500px; 
+        }
+        .stat-card { 
+            flex: 1; 
+            background: #1e293b; 
+            padding: 12px; 
+            border-radius: 16px; 
+            text-align: center; 
+            border: 1px solid #334155;
+        }
+        .stat-value { font-size: 22px; font-weight: 800; display: block; }
+        .stat-label { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* FLASHCARD */
+        .container { width: 100%; max-width: 500px; display: flex; flex-direction: column; flex: 1; justify-content: center; }
+        .card-scene { width: 100%; height: 260px; perspective: 1000px; margin-bottom: 25px; }
+        .card-inner { 
+            position: relative; 
+            width: 100%; 
+            height: 100%; 
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+            transform-style: preserve-3d; 
+            cursor: pointer; 
+        }
+        .card-inner.flipped { transform: rotateY(180deg); }
+        .card-face { 
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            backface-visibility: hidden; 
+            border-radius: 24px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 25px; 
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .front { background: #1e293b; border: 2px solid #38bdf8; font-size: 36px; font-weight: 700; }
+        .back { background: #38bdf8; color: #0f172a; transform: rotateY(180deg); font-size: 32px; font-weight: 700; }
+
+        /* CONTROLS */
+        .controls-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 12px; 
+            width: 100%; 
+        }
+        .btn { 
+            border: none; 
+            padding: 18px; 
+            border-radius: 16px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            font-size: 14px;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn:active { transform: scale(0.95); }
+        .btn-nav { background: #334155; color: white; }
+        .btn-success { background: #10b981; color: white; grid-column: span 2; font-size: 16px; }
+        .btn-fail { background: #f43f5e; color: white; width: 100%; margin-top: 12px; padding: 20px; font-size: 16px; }
+
+        /* PROGRESS BAR */
+        .progress-container { width: 100%; height: 8px; background: #334155; border-radius: 10px; margin-top: 25px; overflow: hidden; }
+        #progress-fill { height: 100%; background: #38bdf8; width: 0%; transition: 0.4s; }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { 
+                width: 100%; 
+                height: 70px; 
+                padding: 10px; 
+                border-right: none; 
+                border-bottom: 1px solid #334155;
+            }
+            .sidebar h2 { display: none; }
+            #unit-list { 
+                flex-direction: row; 
+                overflow-x: auto; 
+                padding-bottom: 0;
+                align-items: center;
+            }
+            .unit-row { 
+                padding: 8px 18px; 
+                white-space: nowrap; 
+                flex-shrink: 0; 
+                height: 40px;
+            }
+            .main-app { padding: 15px; justify-content: flex-start; }
+            .card-scene { height: 220px; margin: 10px 0 20px 0; }
+            .stat-value { font-size: 18px; }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Units 1-30</h2>
+        <div id="unit-list"></div>
+    </div>
+
+    <div class="main-app">
+        <div class="stats-panel">
+            <div class="stat-card">
+                <span class="stat-label">Progress</span>
+                <span class="stat-value" id="progress-txt">0 / 20</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Xatolar</span>
+                <span class="stat-value" id="error-count" style="color:#f43f5e">0</span>
+            </div>
+        </div>
+
+        <div class="container">
+            <h3 id="unit-title" style="text-align: center; margin-bottom: 10px; color: #94a3b8; font-size: 14px;">Unit 1</h3>
+            <div class="card-scene">
+                <div class="card-inner" id="card-inner" onclick="cardFlip()">
+                    <div class="card-face front" id="front-val">YUKLANMOQDA...</div>
+                    <div class="card-face back" id="back-val">LOADING...</div>
+                </div>
+            </div>
+
+            <div class="controls-grid">
+                <button class="btn btn-nav" id="btn-prev" onclick="handlePrev()">⬅️ Oldingi</button>
+                <button class="btn btn-nav" onclick="cardFlip()">🔄 Ko'rsat</button>
+                <button class="btn btn-success" onclick="handleSuccess()">Bildim ✅</button>
+            </div>
+            <button class="btn btn-fail" onclick="handleFail()">Topolmadim ❌</button>
+
+            <div class="progress-container">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // 30 ta Unit uchun barcha ma'lumotlar bazasi
+    const allUnitsData = [
+        { name: "Unit 1", words: [ {w:"Afraid", t:"qo'rqqan"}, {w:"Agree", t:"rozi bo'lmoq"}, {w:"Angry", t:"jahli chiqqan"}, {w:"Arrive", t:"yetib kelmoq"}, {w:"Attack", t:"hujum qilmoq"}, {w:"Bottom", t:"tubi"}, {w:"Clever", t:"aqlli"}, {w:"Cruel", t:"shafqatsiz"}, {w:"Finally", t:"nihoyat"}, {w:"Hide", t:"yashirinmoq"}, {w:"Hunt", t:"ov qilmoq"}, {w:"Lot", t:"ko'p"}, {w:"Middle", t:"o'rtasi"}, {w:"Moment", t:"lahza"}, {w:"Pleased", t:"mamnun"}, {w:"Promise", t:"va'da bermoq"}, {w:"Reply", t:"javob bermoq"}, {w:"Safe", t:"xavfsiz"}, {w:"Trick", t:"hiyla"}, {w:"Well", t:"yaxshi"} ] },
+        { name: "Unit 2", words: [ {w:"Adventure", t:"sarguzasht"}, {w:"Approach", t:"yaqinlashmoq"}, {w:"Carefully", t:"ehtiyotkorlik bilan"}, {w:"Chemical", t:"kimyoviy modda"}, {w:"Create", t:"yaratmoq"}, {w:"Evil", t:"yovuz"}, {w:"Experiment", t:"tajriba"}, {w:"Kill", t:"o'ldirmoq"}, {w:"Laboratory", t:"laboratoriya"}, {w:"Laugh", t:"kulmoq"}, {w:"Loud", t:"baland ovoz"}, {w:"Nervous", t:"hayajonlangan"}, {w:"Noise", t:"shovqin"}, {w:"Project", t:"loyiha"}, {w:"Scare", t:"qo'rqitmoq"}, {w:"Secret", t:"sir"}, {w:"Shout", t:"baqirmoq"}, {w:"Smell", t:"hidlamoq"}, {w:"Terrible", t:"dahshatli"}, {w:"Worse", t:"yomonroq"} ] },
+        { name: "Unit 3", words: [ {w:"Alien", t:"o'zga sayyoralik"}, {w:"Among", t:"orasida"}, {w:"Chart", t:"jadval"}, {w:"Cloud", t:"bulut"}, {w:"Comprehend", t:"tushunmoq"}, {w:"Describe", t:"tasvirlab bermoq"}, {w:"Ever", t:"qachondir"}, {w:"Fail", t:"muvaffaqiyatsizlik"}, {w:"Friendly", t:"do'stona"}, {w:"Grade", t:"baho"}, {w:"Instead", t:"o'rniga"}, {w:"Library", t:"kutubxona"}, {w:"Planet", t:"sayyora"}, {w:"Report", t:"hisobot"}, {w:"Several", t:"bir necha"}, {w:"Solve", t:"yechim topmoq"}, {w:"Suddenly", t:"to'satdan"}, {w:"Suppose", t:"taxmin qilmoq"}, {w:"Universe", t:"koinot"}, {w:"View", t:"manzara"} ] },
+        { name: "Unit 4", words: [ {w:"Appropriate", t:"mos, muvofiq"}, {w:"Avoid", t:"chetlab o'tmoq"}, {w:"Behave", t:"o'zini tutmoq"}, {w:"Calm", t:"xotirjam"}, {w:"Concern", t:"xavotir"}, {w:"Content", t:"mamnun"}, {w:"Expect", t:"kutmoq"}, {w:"Frequently", t:"tez-tez"}, {w:"Habit", t:"odat"}, {w:"Instruct", t:"o'rgatmoq"}, {w:"Issue", t:"muammo"}, {w:"None", t:"hech qanday"}, {w:"Patient", t:"sabrli"}, {w:"Positive", t:"ijobiy"}, {w:"Punish", t:"jazolamoq"}, {w:"Represent", t:"vakillik qilmoq"}, {w:"Shake", t:"silkitmoq"}, {w:"Spread", t:"tarqalmoq"}, {w:"Stroll", t:"sayr qilmoq"}, {w:"Village", t:"qishloq"} ] },
+        { name: "Unit 5", words: [ {w:"Aware", t:"xabardor"}, {w:"Badly", t:"yomon"}, {w:"Belong", t:"tegishli"}, {w:"Continue", t:"davom etmoq"}, {w:"Error", t:"xato"}, {w:"Experience", t:"tajriba"}, {w:"Field", t:"dala"}, {w:"Hurt", t:"jarohatlamoq"}, {w:"Judgment", t:"qaror"}, {w:"Likely", t:"ehtimol"}, {w:"Normal", t:"odatiy"}, {w:"Rare", t:"kamyob"}, {w:"Relax", t:"dam olmoq"}, {w:"Request", t:"so'rov"}, {w:"Reside", t:"yashamoq"}, {w:"Result", t:"natija"}, {w:"Roll", t:"dumalamoq"}, {w:"Since", t:"-dan beri"}, {w:"Visible", t:"ko'rinadigan"}, {w:"Wild", t:"yovvoyi"} ] },
+        { name: "Unit 6", words: [ {w:"Advantage", t:"afzallik"}, {w:"Cause", t:"sabab"}, {w:"Choice", t:"tanlov"}, {w:"Community", t:"jamoa"}, {w:"Dead", t:"o'lik"}, {w:"Distance", t:"masofa"}, {w:"Escape", t:"qochib qutulmoq"}, {w:"Face", t:"duch kelmoq"}, {w:"Follow", t:"ergashmoq"}, {w:"Fright", t:"qo'rquv"}, {w:"Ghost", t:"arvoh"}, {w:"Individual", t:"shaxs"}, {w:"Pet", t:"uy hayvoni"}, {w:"Reach", t:"yetib bormoq"}, {w:"Return", t:"qaytib kelmoq"}, {w:"Survive", t:"tirik qolmoq"}, {w:"Upset", t:"xafa"}, {w:"Voice", t:"ovoz"}, {w:"Weather", t:"ob-havo"}, {w:"Wise", t:"dono"} ] },
+        { name: "Unit 7", words: [ {w:"Allow", t:"ruxsat bermoq"}, {w:"Announce", t:"e'lon qilmoq"}, {w:"Beside", t:"yonida"}, {w:"Challenge", t:"chaqiriq"}, {w:"Claim", t:"da'vo qilmoq"}, {w:"Condition", t:"holat"}, {w:"Contribute", t:"hissa qo'shmoq"}, {w:"Difference", t:"farq"}, {w:"Divide", t:"bo'lmoq"}, {w:"Expert", t:"mutaxassis"}, {w:"Famous", t:"mashhur"}, {w:"Force", t:"majburlamoq"}, {w:"Harm", t:"zarar"}, {w:"Lay", t:"qo'ymoq"}, {w:"Peace", t:"tinchlik"}, {w:"Prince", t:"shahzoda"}, {w:"Protect", t:"himoya qilmoq"}, {w:"Sense", t:"sezgi"}, {w:"Sudden", t:"to'satdan"}, {w:"Therefore", t:"shuning uchun"} ] },
+        { name: "Unit 8", words: [ {w:"Accept", t:"qabul qilmoq"}, {w:"Arrange", t:"rejalashtirmoq"}, {w:"Attend", t:"qatnashmoq"}, {w:"Balance", t:"muvozanat"}, {w:"Contrast", t:"farq"}, {w:"Encourage", t:"ruhlantirmoq"}, {w:"Familiar", t:"tanish"}, {w:"Grab", t:"ushlab olmoq"}, {w:"Hang", t:"osmoq"}, {w:"Huge", t:"ulkan"}, {w:"Necessary", t:"zarur"}, {w:"Pattern", t:"namuna"}, {w:"Propose", t:"taklif qilmoq"}, {w:"Purpose", t:"maqsad"}, {w:"Release", t:"qo'yib yubormoq"}, {w:"Require", t:"talab qilmoq"}, {w:"Single", t:"yagona"}, {w:"Success", t:"muvaffaqiyat"}, {w:"Tear", t:"yirtmoq"}, {w:"Theory", t:"nazariya"} ] },
+        { name: "Unit 9", words: [ {w:"Against", t:"qarshi"}, {w:"Beach", t:"plyaj"}, {w:"Damage", t:"zarar"}, {w:"Discover", t:"kashf qilmoq"}, {w:"Emotion", t:"hissiyot"}, {w:"Fix", t:"tuzatmoq"}, {w:"Frank", t:"samimiy"}, {w:"Identify", t:"tanimoq"}, {w:"Island", t:"orol"}, {w:"Ocean", t:"okean"}, {w:"Perhaps", t:"ehtimol"}, {w:"Pleasant", t:"yoqimli"}, {w:"Prevent", t:"to'sqinlik qilmoq"}, {w:"Rock", t:"tosh/qoya"}, {w:"Save", t:"asramoq"}, {w:"Step", t:"qadam"}, {w:"Still", t:"hali ham"}, {w:"Taste", t:"ta'm"}, {w:"Throw", t:"otmoq"}, {w:"Wave", t:"to'lqin"} ] },
+        { name: "Unit 10", words: [ {w:"Benefit", t:"foyda"}, {w:"Certain", t:"ishonchi komil"}, {w:"Chance", t:"imkoniyat"}, {w:"Effect", t:"ta'sir"}, {w:"Essential", t:"muhim"}, {w:"Far", t:"uzoq"}, {w:"Focus", t:"diqqatni jamlash"}, {w:"Function", t:"vazifa"}, {w:"Grass", t:"maysa"}, {w:"Guard", t:"qo'riqchi"}, {w:"Image", t:"tasvir"}, {w:"Immediate", t:"darhol"}, {w:"Primary", t:"asosiy"}, {w:"Proud", t:"mag'rur"}, {w:"Remain", t:"qolmoq"}, {w:"Rest", t:"dam olish"}, {w:"Separate", t:"alohida"}, {w:"Site", t:"joy/makon"}, {w:"Tail", t:"dum"}, {w:"Trouble", t:"muammo"} ] },
+        { name: "Unit 11", words: [ {w:"Anxious", t:"xavotirlangan"}, {w:"Awful", t:"dahshatli"}, {w:"Consist", t:"iborat bo'lmoq"}, {w:"Desire", t:"istak"}, {w:"Eager", t:"ishtiyoqmand"}, {w:"Household", t:"xonadon"}, {w:"Intent", t:"niyat"}, {w:"Landscape", t:"manzara"}, {w:"Lift", t:"ko'tarmoq"}, {w:"Load", t:"yuklamoq"}, {w:"Lung", t:"o'pka"}, {w:"Motion", t:"harakat"}, {w:"Pace", t:"sur'at"}, {w:"Polite", t:"odobli"}, {w:"Possess", t:"egalik qilmoq"}, {w:"Rapidly", t:"tezda"}, {w:"Remark", t:"fikr bildirmoq"}, {w:"Seek", t:"qidirmoq"}, {w:"Shine", t:"porlamoq"}, {w:"Spill", t:"to'kib yubormoq"} ] },
+        { name: "Unit 12", words: [ {w:"Bring", t:"olib kelmoq"}, {w:"Castle", t:"qasr"}, {w:"Command", t:"buyruq"}, {w:"Counsel", t:"maslahat"}, {w:"Ensure", t:"ta'minlamoq"}, {w:"Explosion", t:"portlash"}, {w:"Jewelry", t:"taqinchoq"}, {w:"Land", t:"yer/qo'nmoq"}, {w:"Meteor", t:"meteor"}, {w:"Monster", t:"maxluq"}, {w:"Northern", t:"shimoliy"}, {w:"Remote", t:"olis"}, {w:"Southern", t:"janubiy"}, {w:"Statue", t:"haykal"}, {w:"Steam", t:"bug'"}, {w:"Submit", t:"bo'ysunmoq"}, {w:"Temple", t:"ibodatxona"}, {w:"Upper", t:"yuqori"}, {w:"Weed", t:"begona o't"}, {w:"Wing", t:"qanot"} ] },
+        { name: "Unit 13", words: [ {w:"Arrow", t:"o'q"}, {w:"Battle", t:"jang"}, {w:"Bow", t:"kamon"}, {w:"Brave", t:"jasur"}, {w:"Chief", t:"boshliq"}, {w:"Disadvantage", t:"kamchilik"}, {w:"Enemy", t:"dushman"}, {w:"Entrance", t:"kirish"}, {w:"Fault", t:"xato"}, {w:"Hardly", t:"zo'rg'a"}, {w:"Intend", t:"niyat qilmoq"}, {w:"Laughter", t:"kulgi"}, {w:"Log", t:"g'o'la"}, {w:"Military", t:"harbiy"}, {w:"Obey", t:"itoat qilmoq"}, {w:"Secure", t:"himoyalangan"}, {w:"Steady", t:"barqaror"}, {w:"Trust", t:"ishonch"}, {w:"Twist", t:"aylantirmoq"}, {w:"Weapon", t:"qurol"} ] },
+        { name: "Unit 14", words: [ {w:"Chest", t:"ko'krak"}, {w:"Confidence", t:"ishonch"}, {w:"Consequence", t:"oqibat"}, {w:"Disaster", t:"falokat"}, {w:"Disturb", t:"bezovta qilmoq"}, {w:"Estimate", t:"taxmin qilish"}, {w:"Honor", t:"sharaflash"}, {w:"Impress", t:"taassurot qoldirish"}, {w:"Marathon", t:"marafon"}, {w:"Narrow", t:"tor"}, {w:"Pale", t:"och rangli"}, {w:"Rough", t:"dag'al"}, {w:"Satisfy", t:"qoniqtirmoq"}, {w:"Scream", t:"baqirmoq"}, {w:"Sensitive", t:"sezgir"}, {w:"Shade", t:"soya"}, {w:"Supplement", t:"qo'shimcha"}, {w:"Terror", t:"dahshat"}, {w:"Threat", t:"tahdid"}, {w:"Victim", t:"qurbon"} ] },
+        { name: "Unit 15", words: [ {w:"Ancestor", t:"ajdod"}, {w:"Angle", t:"burchak"}, {w:"Boot", t:"etik"}, {w:"Border", t:"chegara"}, {w:"Congratulate", t:"tabriklash"}, {w:"Frame", t:"ramka"}, {w:"Heaven", t:"jannat"}, {w:"Incredible", t:"aql bovar qilmas"}, {w:"Legend", t:"afsona"}, {w:"Praise", t:"maqtash"}, {w:"Proceed", t:"davom etish"}, {w:"Pure", t:"toza/sof"}, {w:"Relative", t:"qarindosh"}, {w:"Senior", t:"katta/to'ng'ich"}, {w:"Silent", t:"jimjit"}, {w:"Sink", t:"cho'kish"}, {w:"Superior", t:"yuqori darajali"}, {w:"Surround", t:"o'rab olmoq"}, {w:"Thick", t:"qalin"}, {w:"Wrap", t:"o'rash"} ] },
+        { name: "Unit 16", words: [ {w:"Abroad", t:"chet elda"}, {w:"Anger", t:"g'azab"}, {w:"Bride", t:"kelin"}, {w:"Brief", t:"qisqa"}, {w:"Chase", t:"quvish"}, {w:"Disappointed", t:"umidsiz"}, {w:"Dive", t:"sho'ng'ish"}, {w:"Exchange", t:"ayirboshlash"}, {w:"Favor", t:"yaxshilik/yordam"}, {w:"Fee", t:"to'lov"}, {w:"Forever", t:"abadiy"}, {w:"Guy", t:"yigit"}, {w:"Lovely", t:"yoqimli"}, {w:"Mood", t:"kayfiyat"}, {w:"Palace", t:"saroy"}, {w:"Permit", t:"ruxsat berish"}, {w:"Protest", t:"norozilik bildirish"}, {w:"Sculpture", t:"haykal"}, {w:"Tribe", t:"qabila"}, {w:"Youth", t:"yoshlik"} ] },
+        { name: "Unit 17", words: [ {w:"Basis", t:"asos"}, {w:"Biology", t:"biologiya"}, {w:"Cage", t:"qafas"}, {w:"Colleague", t:"hamkasb"}, {w:"Colony", t:"koloniya"}, {w:"Debate", t:"bahs-munozara"}, {w:"Depart", t:"jo'nab ketish"}, {w:"Depress", t:"tushkunlikka tushirmoq"}, {w:"Factual", t:"haqiqiy"}, {w:"Fascinate", t:"maftun qilish"}, {w:"Mission", t:"topshiriq"}, {w:"Nevertheless", t:"shunga qaramay"}, {w:"Occupation", t:"kasb"}, {w:"Overseas", t:"chet elda"}, {w:"Persuade", t:"ko'ndirish"}, {w:"Route", t:"yo'nalish"}, {w:"Ruins", t:"xarobalar"}, {w:"Scholar", t:"olim"}, {w:"Significant", t:"muhim"}, {w:"Volcano", t:"vulqon"} ] },
+        { name: "Unit 18", words: [ {w:"Broad", t:"keng"}, {w:"Bush", t:"buta"}, {w:"Capable", t:"qobiliyatli"}, {w:"Cheat", t:"aldash"}, {w:"Concentrate", t:"diqqatni jamlash"}, {w:"Conclude", t:"xulosa qilish"}, {w:"Confident", t:"o'ziga ishonuvchi"}, {w:"Considerable", t:"sezilarli"}, {w:"Convey", t:"yetkazish"}, {w:"Definite", t:"aniq"}, {w:"Delight", t:"zavq/shodlik"}, {w:"Destination", t:"manzil"}, {w:"Dictate", t:"aytib turmoq"}, {w:"Edge", t:"chekka"}, {w:"Path", t:"yo'lak"}, {w:"Resort", t:"dam olish maskani"}, {w:"Shadow", t:"soya"}, {w:"Succeed", t:"muvaffaqiyat qozonish"}, {w:"Suspect", t:"shubhalanish"}, {w:"Valley", t:"vodiy"} ] },
+        { name: "Unit 19", words: [ {w:"Admire", t:"qoyil qolish"}, {w:"Aid", t:"yordam"}, {w:"Attempt", t:"urinish"}, {w:"Authority", t:"vakolat"}, {w:"Capital", t:"poytaxt"}, {w:"Cooperate", t:"hamkorlik qilish"}, {w:"Defend", t:"himoya qilish"}, {w:"Destruction", t:"vayronalik"}, {w:"Disorder", t:"tartibsizlik"}, {w:"Division", t:"bo'linish"}, {w:"Enable", t:"imkon berish"}, {w:"Frustrate", t:"umidsizlantirish"}, {w:"Govern", t:"boshqarish"}, {w:"Plenty", t:"ko'p/yetarli"}, {w:"Relieve", t:"yengillashtirish"}, {w:"Reputation", t:"obro'"}, {w:"Royal", t:"qirollik"}, {w:"Slave", t:"qul"}, {w:"Struggle", t:"kurashish"}, {w:"Stupid", t:"ahmoq"} ] },
+        { name: "Unit 20", words: [ {w:"Citizen", t:"fuqaro"}, {w:"Council", t:"kengash"}, {w:"Declare", t:"e'lon qilish"}, {w:"Enormous", t:"ulkan"}, {w:"Extraordinary", t:"ajoyib"}, {w:"Fog", t:"tuman"}, {w:"Funeral", t:"dafn marosimi"}, {w:"Giant", t:"gigant"}, {w:"Impression", t:"taassurot"}, {w:"Income", t:"daromad"}, {w:"Mad", t:"aqldan ozgan"}, {w:"Ought", t:"kerak/lozim"}, {w:"Resistance", t:"qarshilik"}, {w:"Reveal", t:"oshkor qilish"}, {w:"Rid", t:"xalos bo'lish"}, {w:"Sword", t:"qilich"}, {w:"Tale", t:"ertak"}, {w:"Trap", t:"tuzoq"}, {w:"Trial", t:"sud jarayoni"}, {w:"Violent", t:"zo'ravon"} ] },
+        { name: "Unit 21", words: [ {w:"Admission", t:"ruxsat"}, {w:"Astronomy", t:"astronomiya"}, {w:"Blame", t:"ayblash"}, {w:"Compass", t:"kompas"}, {w:"Contact", t:"aloqa"}, {w:"Exhibit", t:"ko'rgazma"}, {w:"Future", t:"kelajak"}, {w:"Gravity", t:"tortishish kuchi"}, {w:"Locate", t:"joyni aniqlash"}, {w:"Marine", t:"dengizga oid"}, {w:"Orbit", t:"orbita"}, {w:"Port", t:"port"}, {w:"Recent", t:"yaqindagi"}, {w:"Smith", t:"temirchi"}, {w:"Solar", t:"quyoshga oid"}, {w:"Stick", t:"tayoq/yopishtirish"}, {w:"Storm", t:"bo'ron"}, {w:"Telescope", t:"teleskop"}, {w:"Upper", t:"yuqori"}, {w:"View", t:"ko'rinish/manzara"} ] },
+        { name: "Unit 22", words: [ {w:"Anymore", t:"endi (inkorda)"}, {w:"Asleep", t:"uxlayotgan"}, {w:"Berry", t:"rezavor meva"}, {w:"Collect", t:"yig'ish"}, {w:"Combine", t:"birlashtirish"}, {w:"Condition", t:"holat"}, {w:"Creative", t:"ijodkor"}, {w:"Dipped", t:"botirilgan"}, {w:"Fortune", t:"boylik/omad"}, {w:"Hill", t:"tepalik"}, {w:"Level", t:"daraja"}, {w:"Mud", t:"loy"}, {w:"Native", t:"mahalliy"}, {w:"Surface", t:"yuza"}, {w:"Thick", t:"qalin"}, {w:"Tired", t:"charchagan"}, {w:"Wall", t:"devor"}, {w:"West", t:"g'arb"}, {w:"Wheel", t:"g'ildirak"}, {w:"Wooden", t:"yog'ochdan yasalgan"} ] },
+        { name: "Unit 23", words: [ {w:"Appreciate", t:"qadrlash"}, {w:"Available", t:"mavjud"}, {w:"Beat", t:"urish/yengish"}, {w:"Bright", t:"yorqin"}, {w:"Celebrate", t:"nishonlash"}, {w:"Determine", t:"aniqlash"}, {w:"Disappear", t:"yo'qolish"}, {w:"Else", t:"boshqa"}, {w:"Fair", t:"adolatli"}, {w:"Flow", t:"oqish"}, {w:"Forward", t:"oldinga"}, {w:"Hill", t:"tepalik"}, {w:"Level", t:"daraja"}, {w:"Lone", t:"yolg'iz"}, {w:"Puddle", t:"ko'lmak"}, {w:"Response", t:"javob"}, {w:"Season", t:"fasl/mavsum"}, {w:"Solution", t:"yechim"}, {w:"Waste", t:"isrof qilish"}, {w:"Whether", t:"-mi yoki yo'q"} ] },
+        { name: "Unit 24", words: [ {w:"Argue", t:"bahslashish"}, {w:"Communicate", t:"muloqot qilish"}, {w:"Crowd", t:"olomon"}, {w:"Depend", t:"bog'liq bo'lish"}, {w:"Dish", t:"idish/taom"}, {w:"Empty", t:"bo'sh"}, {w:"Exact", t:"aniq"}, {w:"Fresh", t:"yangi"}, {w:"Gather", t:"to'planish"}, {w:"Indicate", t:"ko'rsatish"}, {w:"Item", t:"buyum/narsa"}, {w:"Offer", t:"taklif qilish"}, {w:"Price", t:"narx"}, {w:"Product", t:"mahsulot"}, {w:"Property", t:"mulk"}, {w:"Purchase", t:"sotib olish"}, {w:"Recommend", t:"tavsiya qilish"}, {w:"Select", t:"tanlash"}, {w:"Tool", t:"asbob"}, {w:"Treat", t:"muomala qilish"} ] },
+        { name: "Unit 25", words: [ {w:"Alive", t:"tirik"}, {w:"Bone", t:"suyak"}, {w:"Captain", t:"kapitan"}, {w:"Conclusion", t:"xulosa"}, {w:"Doubt", t:"shubha"}, {w:"Explore", t:"tadqiq qilish"}, {w:"Foreign", t:"xorijiy"}, {w:"Glad", t:"xursand"}, {w:"However", t:"biroq"}, {w:"Injustice", t:"adolatsizlik"}, {w:"International", t:"xalqaro"}, {w:"Lawyer", t:"advokat"}, {w:"Mention", t:"aytib o'tish"}, {w:"Policy", t:"siyosat"}, {w:"Social", t:"ijtimoiy"}, {w:"Speech", t:"nutq"}, {w:"Staff", t:"xodimlar"}, {w:"Toward", t:"tomon"}, {w:"Wood", t:"yog'och"}, {w:"Worker", t:"ishchi"} ] },
+        { name: "Unit 26", words: [ {w:"Achieve", t:"erishish"}, {w:"Advise", t:"maslahat berish"}, {w:"Already", t:"allaqachon"}, {w:"Basic", t:"oddiy"}, {w:"Bit", t:"biroz"}, {w:"Cart", t:"arava"}, {w:"Compare", t:"solishtirish"}, {w:"Copy", t:"nusxa"}, {w:"Diet", t:"parhez"}, {w:"Enormous", t:"ulkan"}, {w:"Fresh", t:"yangi"}, {w:"Gather", t:"yig'ish"}, {w:"Indicate", t:"ko'rsatish"}, {w:"Item", t:"buyum"}, {w:"Offer", t:"taklif"}, {w:"Price", t:"narx"}, {w:"Product", t:"mahsulot"}, {w:"Property", t:"mulk"}, {w:"Purchase", t:"xarid"}, {w:"Recommend", t:"tavsiya"} ] },
+        { name: "Unit 27", words: [ {w:"Appreciate", t:"minnatdorlik"}, {w:"Available", t:"mavjud"}, {w:"Beat", t:"yengish"}, {w:"Bright", t:"yorqin"}, {w:"Celebrate", t:"nishonlash"}, {w:"Determine", t:"qaror qilish"}, {w:"Disappear", t:"yo'qolish"}, {w:"Else", t:"boshqa"}, {w:"Fair", t:"adolatli"}, {w:"Flow", t:"oqim"}, {w:"Forward", t:"oldinga"}, {w:"Hill", t:"tepa"}, {w:"Level", t:"daraja"}, {w:"Lone", t:"yolg'iz"}, {w:"Puddle", t:"ko'lmak"}, {w:"Response", t:"javob"}, {w:"Season", t:"mavsum"}, {w:"Solution", t:"yechim"}, {w:"Waste", t:"isrof"}, {w:"Whether", t:"-mi yoki yo'q"} ] },
+        { name: "Unit 28", words: [ {w:"Area", t:"hudud"}, {w:"Attention", t:"e'tibor"}, {w:"Category", t:"turkum"}, {w:"Command", t:"buyruq"}, {w:"Damage", t:"zarar"}, {w:"Deep", t:"chuqur"}, {w:"Diagram", t:"diagramma"}, {w:"Enemy", t:"dushman"}, {w:"Focus", t:"diqqat"}, {w:"Height", t:"balandlik"}, {w:"Inspect", t:"tekshirish"}, {w:"Master", t:"usta"}, {w:"Night", t:"tun"}, {w:"Obstacle", t:"to'siq"}, {w:"Overcome", t:"yengib o'tish"}, {w:"Position", t:"holat"}, {w:"Relief", t:"yengillik"}, {w:"Silver", t:"kumush"}, {w:"Sudden", t:"to'satdan"}, {w:"Train", t:"mashq"} ] },
+        { name: "Unit 29", words: [ {w:"Actually", t:"aslida"}, {w:"Bite", t:"tishlash"}, {w:"Coast", t:"qirg'oq"}, {w:"Deal", t:"kelishuv"}, {w:"Desert", t:"sahro"}, {w:"Earthquake", t:"zilzila"}, {w:"Effective", t:"samarali"}, {w:"Examine", t:"tekshirish"}, {w:"False", t:"yolg'on"}, {w:"Gift", t:"sovg'a"}, {w:"Hunger", t:"ochlik"}, {w:"Imagine", t:"tasavvur qilish"}, {w:"Journey", t:"sayohat"}, {w:"Puzzle", t:"jumboq"}, {w:"Quite", t:"ancha"}, {w:"Rather", t:"-dan ko'ra"}, {w:"Season", t:"fasl"}, {w:"Trip", t:"safar"}, {w:"Value", t:"qiymat"}, {w:"Whale", t:"kit"} ] },
+        { name: "Unit 30", words: [ {w:"Advance", t:"ilgarilash"}, {w:"Athletic", t:"sportcha"}, {w:"Average", t:"o'rtacha"}, {w:"Behavior", t:"xulq-atvor"}, {w:"Behind", t:"orqasida"}, {w:"Course", t:"kurs"}, {w:"Lower", t:"pastki"}, {w:"Match", t:"mos kelish"}, {w:"Member", t:"a'zo"}, {w:"Mental", t:"aqliy"}, {w:"Passenger", t:"yo'lovchi"}, {w:"Personality", t:"shaxsiyat"}, {w:"Poem", t:"she'r"}, {w:"Pole", t:"ustun"}, {w:"Remove", t:"olib tashlash"}, {w:"Safety", t:"xavfsizlik"}, {w:"Shoot", t:"otish"}, {w:"Sound", t:"tovush"}, {w:"Swim", t:"suzish"}, {w:"Web", t:"to'r"} ] }
+    ];
+
+    let sessionWords = [];
+    let currentIdx = 0;
+    let errors = 0;
+
+    // Sidebar generatsiyasi
+    const unitListDiv = document.getElementById('unit-list');
+    allUnitsData.forEach((unit, index) => {
+        const row = document.createElement('div');
+        row.className = 'unit-row';
+        row.innerHTML = `<span style="opacity:0.4; font-size:10px">${index + 1}</span> <span>${unit.name}</span>`;
+        row.onclick = () => startUnit(index, row);
+        unitListDiv.appendChild(row);
+    });
+
+    function startUnit(index, element) {
+        document.querySelectorAll('.unit-row').forEach(r => r.classList.remove('active'));
+        element.classList.add('active');
+        
+        // Mobil scroll markazga
+        element.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+        sessionWords = [...allUnitsData[index].words].sort(() => Math.random() - 0.5);
+        currentIdx = 0;
+        errors = 0;
+        
+        document.getElementById('unit-title').innerText = allUnitsData[index].name;
+        document.getElementById('error-count').innerText = "0";
+        updateCard();
+    }
+
+    function cardFlip() { 
+        document.getElementById('card-inner').classList.toggle('flipped'); 
+    }
+
+    function updateCard() {
+        if (sessionWords.length === 0) return;
+        const inner = document.getElementById('card-inner');
+        inner.classList.remove('flipped');
+        
+        document.getElementById('btn-prev').disabled = (currentIdx === 0);
+
+        setTimeout(() => {
+            document.getElementById('front-val').innerText = sessionWords[currentIdx].w;
+            document.getElementById('back-val').innerText = sessionWords[currentIdx].t;
+            document.getElementById('progress-txt').innerText = `${currentIdx + 1} / ${sessionWords.length}`;
+            
+            let percent = ((currentIdx + 1) / sessionWords.length) * 100;
+            document.getElementById('progress-fill').style.width = percent + "%";
+        }, 150);
+    }
+
+    function handleSuccess() {
+        if (currentIdx < sessionWords.length - 1) {
+            currentIdx++;
+            updateCard();
+        } else {
+            alert("TABRIK! Unitni yakunladingiz.\nXatolar: " + errors);
+        }
+    }
+
+    function handlePrev() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            updateCard();
+        }
+    }
+
+    function handleFail() {
+        errors++;
+        document.getElementById('error-count').innerText = errors;
+        // So'zni oxiriga qo'shish (qayta so'rash uchun)
+        let word = sessionWords[currentIdx];
+        sessionWords.push({...word}); 
+        handleSuccess();
+    }
+
+    // Birinchi yuklanganda avtomatik Unit 1
+    window.onload = () => {
+        const first = document.querySelector('.unit-row');
+        if(first) first.click();
+    };
+</script>
+</body>
+</html>
